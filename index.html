@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YASSER DIGITAL | منصة المنتجات الرقمية والمادية في الجزائر</title>
+<meta name="description" content="YASSER DIGITAL: منتجات رقمية، مادية، اشتراكات، دورات، خدمات تصميم ومواقع. دفع BaridiMob وCCP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ================== YASSER DIGITAL - Styles ================== */
+:root{
+  --yd-green:#0f7a3d; --yd-green-dark:#0a5a2c; --yd-green-light:#e8f6ee;
+  --yd-gold:#d4af37; --yd-gold-light:#f7f0d8;
+  --yd-white:#fff; --yd-bg:#f9fafb; --yd-text:#1a1a1a; --yd-text-muted:#6b7280;
+  --yd-border:#e5e7eb; --yd-danger:#dc2626; --yd-success:#16a34a;
+  --yd-radius:14px; --yd-shadow:0 4px 14px rgba(15,122,61,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{direction:rtl;scroll-behavior:smooth}
+body{font-family:"Tajawal","Cairo","Segoe UI",Tahoma,sans-serif;background:var(--yd-bg);color:var(--yd-text);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.yd-header{background:var(--yd-white);border-bottom:3px solid var(--yd-green);position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.yd-header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:16px}
+.yd-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;color:var(--yd-green);cursor:pointer}
+.yd-logo img{height:40px;width:auto}
+.yd-nav{display:flex;gap:20px;align-items:center}
+.yd-nav a{font-weight:600;color:var(--yd-text);padding:6px 10px;border-radius:8px;transition:.2s;cursor:pointer}
+.yd-nav a:hover,.yd-nav a.active{background:var(--yd-green-light);color:var(--yd-green)}
+.yd-mobile-toggle{display:none;background:var(--yd-green);color:#fff;border:none;padding:8px 12px;border-radius:8px;font-size:1.2rem;cursor:pointer}
+
+/* Hero */
+.yd-hero{background:linear-gradient(135deg,var(--yd-green) 0%,var(--yd-green-dark) 100%);color:#fff;padding:60px 0;text-align:center;position:relative;overflow:hidden}
+.yd-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(212,175,55,.25),transparent 60%)}
+.yd-hero-content{position:relative;z-index:1}
+.yd-hero h1{font-size:2.4rem;margin-bottom:12px;font-weight:800}
+.yd-hero h1 span{color:var(--yd-gold)}
+.yd-hero p{font-size:1.1rem;opacity:.95;max-width:700px;margin:0 auto 24px}
+
+/* Buttons */
+.yd-btn{display:inline-block;padding:12px 28px;border-radius:10px;font-weight:700;cursor:pointer;border:none;transition:.2s;font-family:inherit;font-size:1rem}
+.yd-btn-primary{background:var(--yd-gold);color:#1a1a1a}
+.yd-btn-primary:hover{background:#c9a233;transform:translateY(-1px)}
+.yd-btn-green{background:var(--yd-green);color:#fff}
+.yd-btn-green:hover{background:var(--yd-green-dark)}
+.yd-btn-outline{background:transparent;border:2px solid var(--yd-green);color:var(--yd-green)}
+.yd-btn-outline:hover{background:var(--yd-green-light)}
+.yd-btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* Sections */
+.yd-section{padding:40px 0}
+.yd-section-title{font-size:1.6rem;font-weight:800;color:var(--yd-green);margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.yd-section-title::before{content:"";width:6px;height:28px;background:var(--yd-gold);border-radius:3px}
+
+/* Category Grid */
+.yd-categories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.yd-category-card{background:#fff;border-radius:var(--yd-radius);overflow:hidden;box-shadow:var(--yd-shadow);transition:.25s;border:1px solid var(--yd-border);display:flex;flex-direction:column;cursor:pointer}
+.yd-category-card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(15,122,61,.15);border-color:var(--yd-green)}
+.yd-category-card-image{height:170px;background:var(--yd-green-light);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.yd-category-card-image img{width:100%;height:100%;object-fit:cover}
+.yd-category-card-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.yd-category-card-body h3{color:var(--yd-green-dark);font-size:1.05rem;margin-bottom:8px}
+.yd-category-card-body p{font-size:.9rem;color:var(--yd-text-muted);flex:1;margin-bottom:14px}
+.yd-category-card-body .yd-btn{padding:8px 16px;font-size:.9rem;text-align:center}
+
+/* Product Cards */
+.yd-products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.yd-product-card{background:#fff;border-radius:var(--yd-radius);overflow:hidden;box-shadow:var(--yd-shadow);border:1px solid var(--yd-border);display:flex;flex-direction:column;transition:.2s;position:relative}
+.yd-product-card:hover{transform:translateY(-3px);border-color:var(--yd-gold)}
+.yd-product-image{height:170px;background:#f3f4f6;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--yd-text-muted);font-size:.85rem;cursor:pointer}
+.yd-product-image img{width:100%;height:100%;object-fit:cover}
+.yd-product-badge{position:absolute;top:8px;right:8px;background:var(--yd-gold);color:#1a1a1a;padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:700}
+.yd-product-body{padding:14px;flex:1;display:flex;flex-direction:column}
+.yd-product-body h4{font-size:1rem;color:var(--yd-green-dark);margin-bottom:6px}
+.yd-product-body p{font-size:.85rem;color:var(--yd-text-muted);margin-bottom:10px;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yd-product-price-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.yd-price{font-weight:800;color:var(--yd-green);font-size:1.05rem}
+.yd-price-old{text-decoration:line-through;color:var(--yd-text-muted);font-size:.85rem}
+.yd-product-actions{display:flex;gap:6px}
+.yd-product-actions .yd-btn{flex:1;padding:8px 10px;font-size:.85rem;text-align:center}
+.yd-icon-btn{background:#fff;border:1px solid var(--yd-border);border-radius:8px;padding:8px;cursor:pointer;transition:.2s;color:var(--yd-green)}
+.yd-icon-btn:hover{background:var(--yd-green-light);border-color:var(--yd-green)}
+
+/* Filter bar */
+.yd-filter-bar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px;background:#fff;padding:14px;border-radius:var(--yd-radius);border:1px solid var(--yd-border)}
+.yd-filter-bar input,.yd-filter-bar select{padding:10px 12px;border:1px solid var(--yd-border);border-radius:8px;font-family:inherit;font-size:.95rem;background:#fff}
+.yd-filter-bar input:focus,.yd-filter-bar select:focus{outline:none;border-color:var(--yd-green);box-shadow:0 0 0 3px var(--yd-green-light)}
+
+/* Forms */
+.yd-form-card{background:#fff;padding:24px;border-radius:var(--yd-radius);border:1px solid var(--yd-border);box-shadow:var(--yd-shadow);max-width:700px;margin:0 auto}
+.yd-form-group{margin-bottom:14px}
+.yd-form-group label{display:block;font-weight:600;margin-bottom:6px;font-size:.9rem}
+.yd-form-group input,.yd-form-group select,.yd-form-group textarea{width:100%;padding:10px 12px;border:1px solid var(--yd-border);border-radius:8px;font-family:inherit;font-size:1rem;background:#fff}
+.yd-form-group textarea{min-height:110px;resize:vertical}
+.yd-form-group input:focus,.yd-form-group select:focus,.yd-form-group textarea:focus{outline:none;border-color:var(--yd-green);box-shadow:0 0 0 3px var(--yd-green-light)}
+
+/* FAQ */
+.yd-faq details{background:#fff;border:1px solid var(--yd-border);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.yd-faq summary{font-weight:700;cursor:pointer;color:var(--yd-green-dark);list-style:none}
+.yd-faq summary::-webkit-details-marker{display:none}
+.yd-faq summary::after{content:"+";float:left;font-size:1.2rem;color:var(--yd-gold)}
+.yd-faq details[open] summary::after{content:"−"}
+.yd-faq p{margin-top:10px;color:var(--yd-text-muted);font-size:.95rem}
+
+/* About & Footer */
+.yd-about{background:var(--yd-green-light);padding:30px;border-radius:var(--yd-radius);border-right:5px solid var(--yd-gold)}
+.yd-about h3{color:var(--yd-green-dark);margin-bottom:10px}
+.yd-footer{background:var(--yd-green-dark);color:#fff;padding:30px 0 16px;margin-top:auto}
+.yd-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;margin-bottom:20px}
+.yd-footer h4{color:var(--yd-gold);margin-bottom:10px;font-size:1rem}
+.yd-footer a{color:rgba(255,255,255,.85);display:block;padding:4px 0;font-size:.9rem;cursor:pointer}
+.yd-footer a:hover{color:var(--yd-gold)}
+.yd-footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:14px;text-align:center;font-size:.85rem;opacity:.75}
+
+/* States */
+.yd-empty{text-align:center;padding:40px 20px;color:var(--yd-text-muted);background:#fff;border:1px dashed var(--yd-border);border-radius:var(--yd-radius)}
+.yd-loading{text-align:center;padding:30px;color:var(--yd-green);font-weight:700}
+.yd-error-banner{background:#fef2f2;color:var(--yd-danger);border:1px solid #fecaca;padding:12px 16px;border-radius:10px;margin:14px 0;font-size:.95rem}
+.yd-success-banner{background:#f0fdf4;color:var(--yd-success);border:1px solid #bbf7d0;padding:12px 16px;border-radius:10px;margin:14px 0;font-size:.95rem}
+
+/* Modal */
+.yd-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px}
+.yd-modal-backdrop.open{display:flex}
+.yd-modal{background:#fff;border-radius:var(--yd-radius);max-width:520px;width:100%;max-height:92vh;overflow-y:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.yd-modal h3{color:var(--yd-green-dark);margin-bottom:14px}
+
+/* Breadcrumb */
+.yd-breadcrumb{font-size:.9rem;color:var(--yd-text-muted);margin:18px 0}
+.yd-breadcrumb a{color:var(--yd-green);font-weight:600;cursor:pointer}
+
+/* Page header */
+.yd-page-header{background:linear-gradient(135deg,var(--yd-green) 0%,var(--yd-green-dark) 100%);color:#fff;padding:40px 0;text-align:center}
+.yd-page-header h1{font-size:1.9rem;margin-bottom:8px}
+.yd-page-header p{opacity:.9;max-width:700px;margin:0 auto}
+
+/* Social links */
+.yd-social-links{display:flex;flex-direction:column;gap:14px;max-width:420px;margin:24px auto}
+.yd-social-link{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#fff;border-radius:var(--yd-radius);border:1px solid var(--yd-border);font-weight:700;transition:.2s;box-shadow:var(--yd-shadow)}
+.yd-social-link:hover{transform:translateY(-2px);border-color:var(--yd-gold)}
+.yd-social-link .icon{font-size:1.5rem}
+
+/* Toast */
+.yd-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;padding:12px 20px;border-radius:10px;z-index:9999;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90%;text-align:center}
+
+/* Responsive */
+@media(max-width:860px){
+  .yd-nav{display:none;position:absolute;top:100%;right:0;left:0;background:#fff;flex-direction:column;padding:14px;gap:6px;border-bottom:2px solid var(--yd-green);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .yd-nav.open{display:flex}
+  .yd-mobile-toggle{display:block}
+  .yd-hero h1{font-size:1.7rem}
+  .yd-footer-grid{grid-template-columns:1fr}
+  .yd-categories-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .yd-products-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .yd-product-detail-grid{grid-template-columns:1fr !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== Header (dynamique) ==================== -->
+<div id="ydHeaderSlot"></div>
+
+<!-- ==================== Page Container ==================== -->
+<main id="ydApp"></main>
+
+<!-- ==================== Footer (dynamique) ==================== -->
+<div id="ydFooterSlot"></div>
+
+<!-- ==================== Order Modal ==================== -->
+<div class="yd-modal-backdrop" id="ydOrderModal">
+  <div class="yd-modal" id="ydOrderModalContent"></div>
+</div>
+
+<!-- ==================== Supabase Library ==================== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<!-- ==================== QR Code Library ==================== -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+<script>
+/* ============================================================
+   ⚙️ الإعدادات — عدّل القيم التالية بمشروع Supabase الجديد
+   ============================================================ */
+const YD_CONFIG = {
+  SUPABASE_URL:
+"https://irarpbyutiyfpmpgvojn.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_U_lQg5zz20He7SuU59aY5w_SHJQONGi",
+  WHATSAPP_NUMBER: "213780178782",
+  CURRENCY: "DZD",
+  SITE_NAME: "YASSER DIGITAL",
+  FEATURE_MARKETPLACE_ENABLED: false
+};
+
+/* ============================================================
+   🔌 تهيئة Supabase
+   ============================================================ */
+let sb = null;
+let DB_ERROR = null;
+try {
+  if (!YD_CONFIG.SUPABASE_URL || YD_CONFIG.SUPABASE_URL.includes("YOUR-NEW-PROJECT")) {
+    DB_ERROR = "⚠️ لم يتم إعداد Supabase. عدّل SUPABASE_URL و SUPABASE_ANON_KEY في أعلى الملف.";
+  } else {
+    sb = window.supabase.createClient(YD_CONFIG.SUPABASE_URL, YD_CONFIG.SUPABASE_ANON_KEY);
+  }
+} catch (e) {
+  DB_ERROR = "فشل الاتصال بقاعدة البيانات: " + e.message;
+}
+
+/* ============================================================
+   🛠️ Utils
+   ============================================================ */
+const YD = {};
+
+YD.formatDZD = n => (n==null||isNaN(n)) ? "—"
+  : Number(n).toLocaleString("fr-DZ",{maximumFractionDigits:0}) + " دج";
+
+YD.escapeHtml = s => s==null ? "" : String(s)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+
+YD.showToast = (msg,type="info") => {
+  const el = document.createElement("div");
+  el.className = "yd-toast";
+  el.style.background = type==="success"?"#16a34a":type==="error"?"#dc2626":"#1a1a1a";
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),3500);
+};
+
+YD.copyToClipboard = async text => {
+  try { await navigator.clipboard.writeText(text); YD.showToast("تم نسخ الرابط ✅","success"); }
+  catch { YD.showToast("تعذر النسخ","error"); }
+};
+
+YD.buildWhatsAppMessage = d => [
+  "مرحباً YASSER DIGITAL 👋",
+  `الطلب: ${d.orderCode}`,
+  `الاسم واللقب: ${d.fullName}`,
+  `رقم الهاتف: ${d.phone}`,
+  `الولاية: ${d.wilaya || "غير محددة"}`,
+  `المنتج: ${d.productName}`,
+  `الكمية: ${d.quantity}`,
+  `سعر الوحدة: ${YD.formatDZD(d.unitPrice)}`,
+  `المجموع: ${YD.formatDZD(d.total)}`,
+  d.source ? `مصدر الطلب: ${d.source}` : null,
+  "", "شكراً لكم 🌿"
+].filter(Boolean).join("\n");
+
+YD.openWhatsApp = d => {
+  const num = YD_CONFIG.WHATSAPP_NUMBER;
+  const text = encodeURIComponent(YD.buildWhatsAppMessage(d));
+  window.open(`https://wa.me/${num}?text=${text}`,"_blank");
+};
+
+YD.loadSettings = async () => {
+  if (!sb) return {};
+  try {
+    const { data } = await sb.from("site_settings").select("key,value");
+    const map = {};
+    (data||[]).forEach(r => { map[r.key] = r.value; });
+    return map;
+  } catch { return {}; }
+};
+
+/* ============================================================
+   🧭 Router (Hash-based)
+   ============================================================ */
+const Router = {
+  routes: {},
+  register(path, handler){ this.routes[path] = handler; },
+  navigate(path){ location.hash = "#" + path; },
+  parse(){
+    const raw = (location.hash || "#/").slice(1) || "/";
+    const [path, queryStr] = raw.split("?");
+    const query = {};
+    if (queryStr) new URLSearchParams(queryStr).forEach((v,k)=>query[k]=v);
+    return { path, query };
+  },
+  async render(){
+    const { path, query } = this.parse();
+    const app = document.getElementById("ydApp");
+    app.innerHTML = "";
+    window.scrollTo({top:0, behavior:"smooth"});
+
+    // Matching: exact, or /category/:slug etc.
+    if (this.routes[path]) return this.routes[path]({query});
+    if (path.startsWith("/category/")) {
+      const slug = decodeURIComponent(path.replace("/category/",""));
+      return this.routes["/category"]({query:{slug}});
+    }
+    if (path.startsWith("/product/")) {
+      const id = decodeURIComponent(path.replace("/product/",""));
+      return this.routes["/product"]({query:{id}});
+    }
+    // 404
+    app.innerHTML = `
+      <div class="yd-page-header">
+        <div class="container">
+          <h1>404</h1>
+          <p>عذراً، الصفحة التي تبحث عنها غير موجودة.</p>
+          <button class="yd-btn yd-btn-primary" style="margin-top:16px" onclick="Router.navigate('/')">العودة للرئيسية</button>
+        </div>
+      </div>`;
+  }
+};
+
+/* ============================================================
+   🎨 Header / Footer
+   ============================================================ */
+function renderHeader(){
+  const slot = document.getElementById("ydHeaderSlot");
+  slot.innerHTML = `
+    <header class="yd-header">
+      <div class="container yd-header-inner">
+        <a class="yd-logo" onclick="Router.navigate('/')">
+          <img src="/assets/img/logo.png" alt="YASSER DIGITAL" onerror="this.style.display='none'">
+          <span>YASSER DIGITAL</span>
+        </a>
+        <button class="yd-mobile-toggle" id="ydMobileToggle">☰</button>
+        <nav class="yd-nav" id="ydNav">
+          <a onclick="Router.navigate('/')">الرئيسية</a>
+          <a onclick="Router.navigate('/');setTimeout(()=>document.getElementById('categories')?.scrollIntoView({behavior:'smooth'}),200)">الأقسام</a>
+          <a onclick="Router.navigate('/links')">تواصل معنا</a>
+          <a onclick="Router.navigate('/');setTimeout(()=>document.getElementById('feedback')?.scrollIntoView({behavior:'smooth'}),200)">اقتراحاتكم</a>
+        </nav>
+      </div>
+    </header>`;
+  document.getElementById("ydMobileToggle").addEventListener("click",()=>{
+    document.getElementById("ydNav").classList.toggle("open");
+  });
+}
+
+function renderFooter(){
+  document.getElementById("ydFooterSlot").innerHTML = `
+    <footer class="yd-footer">
+      <div class="container">
+        <div class="yd-footer-grid">
+          <div>
+            <h4>YASSER DIGITAL</h4>
+            <p style="font-size:.9rem;opacity:.85">منصة جزائرية للمنتجات الرقمية والمادية والخدمات الإلكترونية.</p>
+          </div>
+          <div>
+            <h4>روابط سريعة</h4>
+            <a onclick="Router.navigate('/')">الرئيسية</a>
+            <a onclick="Router.navigate('/links')">صفحة الروابط</a>
+            <a href="https://wa.me/213780178782" target="_blank">WhatsApp</a>
+          </div>
+          <div>
+            <h4>تواصل</h4>
+            <a onclick="Router.navigate('/links')">QR Code</a>
+            <a href="https://wa.me/213780178782" target="_blank">+213 780 178 782</a>
+          </div>
+        </div>
+        <div class="yd-footer-bottom">© ${new Date().getFullYear()} YASSER DIGITAL — كل الحقوق محفوظة.</div>
+      </div>
+    </footer>`;
+}
+
+/* ============================================================
+   🏠 Home Page
+   ============================================================ */
+function renderCategoryCard(cat){
+  const img = cat.image_url || `/assets/categories/cat-${cat.slug}.jpg`;
+  return `
+    <div class="yd-category-card" onclick="Router.navigate('/category/${encodeURIComponent(cat.slug)}')">
+      <div class="yd-category-card-image">
+        <img src="${YD.escapeHtml(img)}" alt="${YD.escapeHtml(cat.name_ar)}" onerror="this.style.display='none'">
+      </div>
+      <div class="yd-category-card-body">
+        <h3>${YD.escapeHtml(cat.name_ar)}</h3>
+        <p>${YD.escapeHtml(cat.description_ar||"")}</p>
+        <span class="yd-btn yd-btn-green">استكشاف</span>
+      </div>
+    </div>`;
+}
+
+function renderProductCard(p){
+  const discount = p.previous_price && p.previous_price > p.price;
+  const badge = p.is_featured ? '<span class="yd-product-badge">مميز</span>' : '';
+  return `
+    <div class="yd-product-card">
+      ${badge}
+      <div class="yd-product-image" onclick="Router.navigate('/product/${p.id}')">
+        ${p.image_url
+          ? `<img src="${YD.escapeHtml(p.image_url)}" alt="${YD.escapeHtml(p.name)}" onerror="this.style.display='none'">`
+          : `<span>بدون صورة</span>`}
+      </div>
+      <div class="yd-product-body">
+        <h4>${YD.escapeHtml(p.name)}</h4>
+        <p>${YD.escapeHtml(p.description||"")}</p>
+        <div class="yd-product-price-row">
+          <span class="yd-price">${YD.formatDZD(p.price)}</span>
+          ${discount?`<span class="yd-price-old">${YD.formatDZD(p.previous_price)}</span>`:""}
+        </div>
+        <div class="yd-product-actions">
+          <button class="yd-btn yd-btn-green" onclick="YD_openOrder('${p.id}')" ${p.stock_status==="out_of_stock"?"disabled":""}>اطلب الآن</button>
+          <button class="yd-icon-btn" onclick="YD_shareProduct('${p.id}','${YD.escapeHtml(p.name).replace(/'/g,"\\'")}')">🔗</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+Router.register("/", async () => {
+  const app = document.getElementById("ydApp");
+  app.innerHTML = `
+    <section class="yd-hero">
+      <div class="container yd-hero-content">
+        <h1>مرحباً بكم في <span>YASSER DIGITAL</span></h1>
+        <p>منصة جزائرية متكاملة للمنتجات الرقمية، المادية، الاشتراكات، الدورات، والخدمات الإلكترونية.</p>
+        <button class="yd-btn yd-btn-primary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">استكشف الأقسام</button>
+      </div>
+    </section>
+
+    <section class="yd-section" id="categories">
+      <div class="container">
+        <h2 class="yd-section-title">أقسام الموقع</h2>
+        <div id="ydCategoriesGrid" class="yd-categories-grid"><div class="yd-loading">جاري التحميل...</div></div>
+      </div>
+    </section>
+
+    <section class="yd-section" id="featured">
+      <div class="container">
+        <h2 class="yd-section-title">المنتجات المميزة</h2>
+        <div id="ydFeaturedGrid" class="yd-products-grid"><div class="yd-loading">جاري التحميل...</div></div>
+      </div>
+    </section>
+
+    <section class="yd-section" id="offers">
+      <div class="container">
+        <h2 class="yd-section-title">عروض محددة المدة</h2>
+        <div id="ydOffersGrid" class="yd-products-grid"><div class="yd-loading">جاري التحميل...</div></div>
+      </div>
+    </section>
+
+    <section class="yd-section" id="about">
+      <div class="container">
+        <div class="yd-about">
+          <h3>نبذة عن YASSER DIGITAL</h3>
+          <p>منصة جزائرية تهدف إلى توفير منتجات رقمية ومادية وخدمات احترافية بجودة عالية وأسعار مناسبة، مع طرق دفع محلية (BaridiMob، CCP) وتسليم آمن للملفات الرقمية.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="yd-section" id="faq">
+      <div class="container">
+        <h2 class="yd-section-title">الأسئلة الشائعة</h2>
+        <div class="yd-faq">
+          <details><summary>كيف أطلب منتجاً؟</summary><p>اضغط «اطلب الآن»، أدخل اسمك ورقم هاتفك والولاية، وسيفتح WhatsApp برسالة جاهزة بتفاصيل طلبك.</p></details>
+          <details><summary>طرق الدفع المتاحة؟</summary><p>BaridiMob و CCP. تظهر التعليمات بعد تأكيد الطلب.</p></details>
+          <details><summary>كيف يتم تسليم الملفات؟</summary><p>بعد التحقق من الدفع يتم توليد رابط تحميل آمن مؤقت (PDF، ZIP، PowerPoint...).</p></details>
+          <details><summary>سياسة الاسترجاع؟</summary><p>حسب طبيعة المنتج. تواصل معنا عبر WhatsApp.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="yd-section" id="feedback">
+      <div class="container">
+        <h2 class="yd-section-title">ساعدنا نطور YASSER DIGITAL</h2>
+        <form id="ydFeedbackForm" class="yd-form-card">
+          <div class="yd-form-group"><label>الاسم (اختياري)</label><input type="text" id="fbName" maxlength="80"></div>
+          <div class="yd-form-group"><label>وسيلة التواصل (اختياري)</label><input type="text" id="fbContact" maxlength="120"></div>
+          <div class="yd-form-group"><label>نوع الرسالة</label>
+            <select id="fbType" required>
+              <option value="improvement">اقتراح تطوير</option>
+              <option value="product_request">طلب منتج غير متوفر</option>
+              <option value="issue">ملاحظة أو مشكلة</option>
+              <option value="other">أخرى</option>
+            </select>
+          </div>
+          <div class="yd-form-group"><label>نص الرسالة *</label><textarea id="fbMessage" required maxlength="2000"></textarea></div>
+          <button type="submit" class="yd-btn yd-btn-green" id="fbSubmit">إرسال</button>
+          <div id="fbStatus" style="margin-top:12px"></div>
+        </form>
+      </div>
+    </section>
+  `;
+
+  // Feedback handler
+  document.getElementById("ydFeedbackForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const st = document.getElementById("fbStatus");
+    st.innerHTML = "";
+    if (!sb) { st.innerHTML = `<div class="yd-error-banner">قاعدة البيانات غير متصلة.</div>`; return; }
+    const payload = {
+      name: document.getElementById("fbName").value.trim() || null,
+      contact: document.getElementById("fbContact").value.trim() || null,
+      type: document.getElementById("fbType").value,
+      message: document.getElementById("fbMessage").value.trim()
+    };
+    if (!payload.message) { st.innerHTML = `<div class="yd-error-banner">اكتب نص الرسالة.</div>`; return; }
+    const btn = document.getElementById("fbSubmit");
+    btn.disabled = true; btn.textContent = "جاري الإرسال...";
+    const { error } = await sb.from("feedback").insert(payload);
+    if (error) {
+      st.innerHTML = `<div class="yd-error-banner">تعذر الإرسال.</div>`;
+    } else {
+      st.innerHTML = `<div class="yd-success-banner">تم الإرسال ✅</div>`;
+      e.target.reset();
+    }
+    btn.disabled = false; btn.textContent = "إرسال";
+  });
+
+  // Load data
+  if (DB_ERROR) {
+    document.getElementById("ydCategoriesGrid").innerHTML = `<div class="yd-error-banner">${YD.escapeHtml(DB_ERROR)}</div>`;
+    document.getElementById("ydFeaturedGrid").innerHTML = `<div class="yd-empty">—</div>`;
+    document.getElementById("ydOffersGrid").innerHTML = `<div class="yd-empty">—</div>`;
+    return;
+  }
+
+  const { data: cats } = await sb.from("categories").select("*").eq("is_active",true).order("sort_order",{ascending:true});
+  document.getElementById("ydCategoriesGrid").innerHTML = (cats && cats.length)
+    ? cats.map(renderCategoryCard).join("")
+    : `<div class="yd-empty">لا توجد أقسام حالياً.</div>`;
+
+  const { data: feat } = await sb.from("products").select("*").eq("is_active",true).eq("is_featured",true).limit(8);
+  document.getElementById("ydFeaturedGrid").innerHTML = (feat && feat.length)
+    ? feat.map(renderProductCard).join("")
+    : `<div class="yd-empty">لا توجد منتجات مميزة بعد.</div>`;
+
+  const { data: off } = await sb.from("products").select("*").eq("is_active",true).gt("offer_expires_at", new Date().toISOString()).limit(8);
+  document.getElementById("ydOffersGrid").innerHTML = (off && off.length)
+    ? off.map(renderProductCard).join("")
+    : `<div class="yd-empty">لا توجد عروض نشطة حالياً.</div>`;
+});
+
+/* ============================================================
+   📂 Category Page
+   ============================================================ */
+Router.register("/category", async ({query}) => {
+  const app = document.getElementById("ydApp");
+  const slug = query.slug;
+  if (!slug) { app.innerHTML = `<div class="yd-page-header"><div class="container"><h1>القسم غير محدد</h1></div></div>`; return; }
+
+  if (DB_ERROR || !sb) {
+    app.innerHTML = `<div class="container yd-section"><div class="yd-error-banner">${YD.escapeHtml(DB_ERROR||"خطأ")}</div></div>`;
+    return;
+  }
+
+  const { data: cat, error: cErr } = await sb.from("categories").select("*").eq("slug",slug).single();
+  if (cErr || !cat) {
+    app.innerHTML = `<div class="container yd-section"><div class="yd-error-banner">القسم غير موجود.</div></div>`;
+    return;
+  }
+  document.title = `${cat.name_ar} | YASSER DIGITAL`;
+
+  app.innerHTML = `
+    <div class="yd-page-header"><div class="container">
+      <h1>${YD.escapeHtml(cat.name_ar)}</h1>
+      <p>${YD.escapeHtml(cat.description_ar||"")}</p>
+    </div></div>
+    <div class="container">
+      <div class="yd-breadcrumb"><a onclick="Router.navigate('/')">الرئيسية</a> / <span>${YD.escapeHtml(cat.name_ar)}</span></div>
+      <div class="yd-filter-bar">
+        <input type="text" id="ydSearch" placeholder="ابحث..." style="flex:2;min-width:200px">
+        <select id="ydSort">
+          <option value="newest">الأحدث</option>
+          <option value="price_asc">الأرخص</option>
+          <option value="price_desc">الأغلى</option>
+        </select>
+        <select id="ydPriceFilter">
+          <option value="all">كل الأسعار</option>
+          <option value="under_1000">أقل من 1000 دج</option>
+          <option value="1000_3000">1000-3000 دج</option>
+          <option value="over_3000">أكثر من 3000 دج</option>
+        </select>
+      </div>
+      <div class="yd-section" style="padding-top:0">
+        <div id="ydProductsGrid" class="yd-products-grid"><div class="yd-loading">جاري التحميل...</div></div>
+      </div>
+    </div>`;
+
+  const { data: prods } = await sb.from("products").select("*").eq("category_id",cat.id).eq("is_active",true);
+  let allProducts = prods || [];
+
+  const apply = () => {
+    const q = document.getElementById("ydSearch").value.trim().toLowerCase();
+    const sort = document.getElementById("ydSort").value;
+    const pf = document.getElementById("ydPriceFilter").value;
+    let list = [...allProducts];
+    if (q) list = list.filter(p => (p.name||"").toLowerCase().includes(q));
+    if (pf === "under_1000") list = list.filter(p => p.price < 1000);
+    if (pf === "1000_3000") list = list.filter(p => p.price >= 1000 && p.price <= 3000);
+    if (pf === "over_3000") list = list.filter(p => p.price > 3000);
+    if (sort === "price_asc") list.sort((a,b)=>a.price-b.price);
+    else if (sort === "price_desc") list.sort((a,b)=>b.price-a.price);
+    else list.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+    document.getElementById("ydProductsGrid").innerHTML = list.length
+      ? list.map(renderProductCard).join("")
+      : `<div class="yd-empty">لا توجد منتجات في هذا القسم.</div>`;
+  };
+
+  document.getElementById("ydSearch").addEventListener("input", apply);
+  document.getElementById("ydSort").addEventListener("change", apply);
+  document.getElementById("ydPriceFilter").addEventListener("change", apply);
+  apply();
+});
+
+/* ============================================================
+   📦 Product Page
+   ============================================================ */
+Router.register("/product", async ({query}) => {
+  const app = document.getElementById("ydApp");
+  const id = query.id;
+  if (!id) { app.innerHTML = `<div class="yd-page-header"><div class="container"><h1>المنتج غير محدد</h1></div></div>`; return; }
+  if (DB_ERROR || !sb) { app.innerHTML = `<div class="container yd-section"><div class="yd-error-banner">${YD.escapeHtml(DB_ERROR||"خطأ")}</div></div>`; return; }
+
+  const { data: p, error } = await sb.from("products").select("*").eq("id",id).single();
+  if (error || !p) { app.innerHTML = `<div class="container yd-section"><div class="yd-error-banner">المنتج غير موجود.</div></div>`; return; }
+
+  document.title = `${p.name} | YASSER DIGITAL`;
+
+  let catName = "القسم", catSlug = null;
+  if (p.category_id) {
+    const { data: c } = await sb.from("categories").select("name_ar,slug").eq("id",p.category_id).single();
+    if (c) { catName = c.name_ar; catSlug = c.slug; }
+  }
+
+  const discount = p.previous_price && p.previous_price > p.price;
+  const features = Array.isArray(p.features) ? p.features : [];
+  const stockLabel = p.stock_status === "available" ? "متوفر" : p.stock_status === "on_demand" ? "حسب الطلب" : "غير متوفر";
+  const stockClass = p.stock_status === "available" ? "yd-success-banner" : "yd-error-banner";
+
+  app.innerHTML = `
+    <div class="container">
+      <div class="yd-breadcrumb" style="margin-top:20px">
+        <a onclick="Router.navigate('/')">الرئيسية</a> /
+        ${catSlug ? `<a onclick="Router.navigate('/category/${encodeURIComponent(catSlug)}')">${YD.escapeHtml(catName)}</a>` : catName} /
+        <span>${YD.escapeHtml(p.name)}</span>
+      </div>
+      <div class="yd-section" style="padding-top:0">
+        <div class="yd-product-detail-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start">
+          <div class="yd-product-image" style="height:360px;border-radius:14px;overflow:hidden">
+            ${p.image_url ? `<img src="${YD.escapeHtml(p.image_url)}" alt="${YD.escapeHtml(p.name)}">` : `<span>بدون صورة</span>`}
+          </div>
+          <div>
+            <h1 style="color:var(--yd-green-dark);font-size:1.6rem;margin-bottom:10px">${YD.escapeHtml(p.name)}</h1>
+            <div class="${stockClass}" style="margin:0 0 14px">التوفر: ${stockLabel}</div>
+            <div class="yd-product-price-row" style="font-size:1.3rem;margin-bottom:18px">
+              <span class="yd-price" style="font-size:1.5rem">${YD.formatDZD(p.price)}</span>
+              ${discount?`<span class="yd-price-old">${YD.formatDZD(p.previous_price)}</span>`:""}
+            </div>
+            <p style="margin-bottom:18px">${YD.escapeHtml(p.description||"")}</p>
+            ${features.length?`<h3 style="color:var(--yd-green);margin-bottom:8px;font-size:1rem">المميزات</h3>
+              <ul style="list-style:disc;padding-right:20px;margin-bottom:16px">
+                ${features.map(f=>`<li>${YD.escapeHtml(f)}</li>`).join("")}
+              </ul>`:""}
+            ${p.usage_guide?`<h3 style="color:var(--yd-green);margin-bottom:8px;font-size:1rem">طريقة الاستخدام</h3>
+              <p style="margin-bottom:14px">${YD.escapeHtml(p.usage_guide)}</p>`:""}
+            ${p.delivery_method?`<h3 style="color:var(--yd-green);margin-bottom:8px;font-size:1rem">طريقة التسليم</h3>
+              <p style="margin-bottom:18px">${YD.escapeHtml(p.delivery_method)}</p>`:""}
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+              <button class="yd-btn yd-btn-green" style="flex:1" onclick="YD_openOrder('${p.id}')" ${p.stock_status==="out_of_stock"?"disabled":""}>اطلب الآن</button>
+              <button class="yd-btn yd-btn-outline" onclick="YD_shareProduct('${p.id}','${YD.escapeHtml(p.name).replace(/'/g,"\\'")}')">مشاركة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+});
+
+/* ============================================================
+   🔗 Links Page
+   ============================================================ */
+Router.register("/links", async () => {
+  const app = document.getElementById("ydApp");
+  app.innerHTML = `
+    <div class="yd-page-header"><div class="container">
+      <h1>تواصل معنا</h1>
+      <p>كل روابط YASSER DIGITAL في مكان واحد</p>
+    </div></div>
+    <div class="container yd-section">
+      <div class="yd-social-links" id="ydSocialLinks"><div class="yd-loading">جاري التحميل...</div></div>
+      <div style="text-align:center;margin-top:30px">
+        <h3 style="color:var(--yd-green-dark);margin-bottom:12px">امسح الرمز للوصول إلى هذه الصفحة</h3>
+        <div id="ydQrContainer" style="display:inline-block;background:#fff;padding:16px;border-radius:14px;box-shadow:var(--yd-shadow)"></div>
+        <div style="margin-top:12px"><button class="yd-btn yd-btn-green" id="ydQrDownload" disabled>تحميل QR بجودة عالية</button></div>
+      </div>
+    </div>`;
+
+  const settings = await YD.loadSettings();
+  const container = document.getElementById("ydSocialLinks");
+  const links = [
+    settings.whatsapp ? {href:`https://wa.me/${settings.whatsapp}`, label:"WhatsApp", icon:"💬"} : null,
+    settings.facebook_url && String(settings.facebook_url).startsWith("http") ? {href:settings.facebook_url, label:"Facebook", icon:"📘"} : null,
+    settings.instagram_url && String(settings.instagram_url).startsWith("http") ? {href:settings.instagram_url, label:"Instagram", icon:"📸"} : null,
+    settings.tiktok_url && String(settings.tiktok_url).startsWith("http") ? {href:settings.tiktok_url, label:"TikTok", icon:"🎵"} : null,
+  ].filter(Boolean);
+
+  container.innerHTML = links.length
+    ? links.map(l=>`<a href="${YD.escapeHtml(l.href)}" target="_blank" rel="noopener" class="yd-social-link"><span class="icon">${l.icon}</span><span>${l.label}</span></a>`).join("")
+    : `<div class="yd-empty">لم تُضف روابط بعد. أضفها من لوحة الإدارة.</div>`;
+
+  const pageUrl = location.origin + location.pathname + "#/links";
+  const qrContainer = document.getElementById("ydQrContainer");
+  const dlBtn = document.getElementById("ydQrDownload");
+
+  if (window.QRCode) {
+    try {
+      const canvas = document.createElement("canvas");
+      await window.QRCode.toCanvas(canvas, pageUrl, {width:280, margin:1});
+      qrContainer.innerHTML = "";
+      qrContainer.appendChild(canvas);
+      dlBtn.disabled = false;
+      dlBtn.addEventListener("click", () => {
+        const hi = document.createElement("canvas");
+        window.QRCode.toCanvas(hi, pageUrl, {width:1024, margin:2}, err => {
+          if (err) { YD.showToast("تعذر توليد QR","error"); return; }
+          const a = document.createElement("a");
+          a.download = "yasser-digital-qr.png";
+          a.href = hi.toDataURL("image/png");
+          a.click();
+        });
+      });
+    } catch (e) { qrContainer.innerHTML = `<div class="yd-error-banner">تعذر توليد QR.</div>`; }
+  }
+});
+
+/* ============================================================
+   🛒 Order Modal
+   ============================================================ */
+window.YD_shareProduct = function(id, name){
+  const url = location.origin + location.pathname + `#/product/${id}`;
+  if (navigator.share) {
+    navigator.share({title:name, url}).catch(()=>{});
+  } else {
+    YD.copyToClipboard(url);
+  }
+};
+
+window.YD_closeOrder = function(){
+  document.getElementById("ydOrderModal").classList.remove("open");
+};
+
+window.YD_openOrder = async function(productId){
+  if (!sb) { YD.showToast("قاعدة البيانات غير متصلة","error"); return; }
+  const { data: product, error } = await sb.from("products").select("*").eq("id",productId).single();
+  if (error || !product) { YD.showToast("تعذر تحميل المنتج","error"); return; }
+
+  const modal = document.getElementById("ydOrderModal");
+  const content = document.getElementById("ydOrderModalContent");
+
+  content.innerHTML = `
+    <h3>طلب المنتج: ${YD.escapeHtml(product.name)}</h3>
+    <form id="ydOrderForm">
+      <div class="yd-form-group"><label>الاسم واللقب *</label><input type="text" id="ordName" required maxlength="120"></div>
+      <div class="yd-form-group"><label>رقم الهاتف *</label><input type="tel" id="ordPhone" required maxlength="20" placeholder="0xxxxxxxxx"></div>
+      <div class="yd-form-group"><label>الولاية *</label><input type="text" id="ordWilaya" required maxlength="60"></div>
+      <div class="yd-form-group"><label>الكمية *</label><input type="number" id="ordQty" value="1" min="1" max="100" required></div>
+      <div class="yd-form-group"><label>المجموع</label>
+        <div style="font-weight:800;color:var(--yd-green);font-size:1.15rem" id="ordTotal">${YD.formatDZD(product.price)}</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button type="submit" class="yd-btn yd-btn-green" style="flex:1">تأكيد الطلب</button>
+        <button type="button" class="yd-btn yd-btn-outline" onclick="YD_closeOrder()">إلغاء</button>
+      </div>
+    </form>`;
+  modal.classList.add("open");
+
+  const qtyInput = document.getElementById("ordQty");
+  const totalEl = document.getElementById("ordTotal");
+  qtyInput.addEventListener("input", () => {
+    const q = Math.max(1, parseInt(qtyInput.value||"1",10));
+    totalEl.textContent = YD.formatDZD(product.price * q);
+  });
+
+  document.getElementById("ydOrderForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = document.getElementById("ordName").value.trim();
+    const phone = document.getElementById("ordPhone").value.trim();
+    const wilaya = document.getElementById("ordWilaya").value.trim();
+    const qty = Math.max(1, parseInt(document.getElementById("ordQty").value||"1",10));
+    const total = product.price * qty;
+
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = "جاري الحفظ...";
+
+    try {
+      let customerId = null;
+      const { data: existing } = await sb.from("customers").select("id").eq("phone",phone).limit(1).maybeSingle();
+      if (existing) {
+        customerId = existing.id;
+        await sb.from("customers").update({full_name:name, wilaya, updated_at:new Date().toISOString()}).eq("id",customerId);
+      } else {
+        const { data: newC } = await sb.from("customers").insert({full_name:name, phone, wilaya, source_platform:"website"}).select("id").single();
+        customerId = newC ? newC.id : null;
+      }
+
+      const { data: order, error: oErr } = await sb.from("orders").insert({
+        customer_id: customerId, customer_name: name, customer_phone: phone,
+        wilaya, total, status: "new", source: "website"
+      }).select("*").single();
+      if (oErr) throw oErr;
+
+      await sb.from("order_items").insert({
+        order_id: order.id, product_id: product.id, product_name: product.name,
+        quantity: qty, unit_price: product.price, subtotal: total
+      });
+
+      YD.openWhatsApp({
+        orderCode: order.order_code, fullName: name, phone, wilaya,
+        productName: product.name, quantity: qty, unitPrice: product.price,
+        total, source: "website"
+      });
+
+      YD_closeOrder();
+      YD.showToast("تم حفظ الطلب ✅ فُتح WhatsApp","success");
+    } catch (err) {
+      console.error(err);
+      YD.showToast("خطأ أثناء حفظ الطلب","error");
+      btn.disabled = false; btn.textContent = "تأكيد الطلب";
+    }
+  });
+};
+
+/* ============================================================
+   🚀 Init
+   ============================================================ */
+renderHeader();
+renderFooter();
+window.addEventListener("hashchange", () => Router.render());
+window.addEventListener("DOMContentLoaded", () => {
+  if (!location.hash) location.hash = "#/";
+  Router.render();
+});
+</script>
+</body>
+</html>
